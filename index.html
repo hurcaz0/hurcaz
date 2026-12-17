@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Книга рецептов для аэрогриля — вкусно и просто</title>
+  <meta name="description" content="Книга проверенных рецептов для аэрогриля: мясо, рыба и гарниры. Понятные шаги, точное время и температура, советы для идеального результата.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header__inner">
+      <a class="logo" href="#top" aria-label="Книга рецептов для аэрогриля — на главную">
+        <span class="logo__icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="9" y="7" width="22" height="27" rx="7" fill="#7A4E2D"/>
+            <rect x="12" y="11" width="16" height="6" rx="3" fill="#F7E7CE"/>
+            <circle cx="16" cy="14" r="1.4" fill="#7A4E2D"/>
+            <circle cx="24" cy="14" r="1.4" fill="#D9A066"/>
+            <rect x="12" y="20" width="16" height="10" rx="4" fill="#5A3822"/>
+            <rect x="15" y="24" width="10" height="2.5" rx="1.25" fill="#E3B27A"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__title">Аэрогриль</span>
+          <span class="logo__sub">книга рецептов</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#recipes">Рецепты</a>
+        <a href="#tips">Советы</a>
+        <a href="#about">О книге</a>
+      </nav>
+
+      <a class="header__cta" href="#recipes">Выбрать блюдо</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero__content">
+        <span class="eyebrow"><span class="eyebrow__dot"></span>Домашняя кухня без лишних хлопот</span>
+        <h1>Готовьте с любовью <span class="highlight">в аэрогриле</span></h1>
+        <p class="hero__text">Сочное мясо, нежная рыба и румяные гарниры — без лишнего масла и долгого стояния у плиты. Выбирайте рецепт, ставьте таймер и наслаждайтесь вкусом.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#recipes">
+            Смотреть рецепты
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#tips">Полезные советы</a>
+        </div>
+        <dl class="stats">
+          <div><dt>9</dt><dd>проверенных рецептов</dd></div>
+          <div><dt>15–35</dt><dd>минут на приготовление</dd></div>
+          <div><dt>3</dt><dd>категории блюд</dd></div>
+        </dl>
+      </div>
+      <div class="hero__art">
+        <img src="images/hero.svg" alt="Аэрогриль с румяными крылышками и овощами" width="600" height="560">
+      </div>
+    </section>
+
+    <section class="section" id="recipes">
+      <div class="section__head">
+        <span class="eyebrow eyebrow--plain">Каталог рецептов</span>
+        <h2>Найдите своё любимое блюдо</h2>
+        <p class="section__sub">Выберите категорию или введите название — проверенные рецепты уже ждут вас.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" role="group" aria-label="Категории рецептов">
+          <button class="chip is-active" type="button" data-category="all" aria-pressed="true">Все <span class="chip__count">9</span></button>
+          <button class="chip" type="button" data-category="meat" aria-pressed="false">Мясо <span class="chip__count">3</span></button>
+          <button class="chip" type="button" data-category="fish" aria-pressed="false">Рыба <span class="chip__count">3</span></button>
+          <button class="chip" type="button" data-category="sides" aria-pressed="false">Гарниры <span class="chip__count">3</span></button>
+        </div>
+        <label class="search">
+          <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr-only">Поиск по рецептам</span>
+          <input type="search" id="search" placeholder="Поиск по названию или ингредиенту…" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="recipes" id="recipesGrid" aria-live="polite"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-state__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/><path d="M16 21h10"/>
+          </svg>
+        </div>
+        <h3>Ничего не нашлось</h3>
+        <p>Попробуйте изменить запрос или выбрать другую категорию.</p>
+        <button class="btn btn--primary btn--small" type="button" id="resetFilters">Сбросить фильтры</button>
+      </div>
+    </section>
+
+    <section class="tips-wrap" id="tips">
+      <div class="tips">
+        <div class="tips__intro">
+          <span class="eyebrow eyebrow--light">Маленькие хитрости</span>
+          <h2>Чтобы блюда получались идеальными</h2>
+          <p>Аэрогриль — простой помощник, если знать несколько правил. Вот что стоит помнить перед первым запуском.</p>
+        </div>
+        <div class="tips__grid">
+          <article class="tip">
+            <span class="tip__num">01</span>
+            <h3>Не перегружайте корзину</h3>
+            <p>Заполняйте её максимум на две трети и раскладывайте продукты в один слой — горячий воздух должен свободно циркулировать.</p>
+          </article>
+          <article class="tip">
+            <span class="tip__num">02</span>
+            <h3>Переворачивайте и встряхивайте</h3>
+            <p>Один-два раза за приготовление переверните мясо или рыбу и встряхните корзину с овощами — так всё зарумянится равномерно.</p>
+          </article>
+          <article class="tip">
+            <span class="tip__num">03</span>
+            <h3>Разогревайте заранее</h3>
+            <p>Включите аэрогриль на 3–5 минут при нужной температуре. Разогретая корзина помогает получить хрустящую корочку с первых минут.</p>
+          </article>
+          <article class="tip">
+            <span class="tip__num">04</span>
+            <h3>Проверяйте температуру</h3>
+            <p>Для мяса и рыбы используйте кулинарный термометр: он подскажет точнее любого таймера. А сочные продукты сбрызгивайте маслом, а не лейте его.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="footer__inner">
+      <div class="footer__about">
+        <a class="logo logo--footer" href="#top" aria-label="Наверх">
+          <span class="logo__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="9" y="7" width="22" height="27" rx="7" fill="#7A4E2D"/>
+              <rect x="12" y="11" width="16" height="6" rx="3" fill="#F7E7CE"/>
+              <circle cx="16" cy="14" r="1.4" fill="#7A4E2D"/>
+              <circle cx="24" cy="14" r="1.4" fill="#D9A066"/>
+              <rect x="12" y="20" width="16" height="10" rx="4" fill="#5A3822"/>
+              <rect x="15" y="24" width="10" height="2.5" rx="1.25" fill="#E3B27A"/>
+            </svg>
+          </span>
+          <span class="logo__text">
+            <span class="logo__title">Аэрогриль</span>
+            <span class="logo__sub">книга рецептов</span>
+          </span>
+        </a>
+        <p>Небольшая домашняя книга рецептов для аэрогриля: только проверенные пропорции, понятные шаги и время, которое действительно работает.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Категории</h3>
+        <ul>
+          <li><a href="#recipes" class="footer__link" data-category="meat">Мясо</a></li>
+          <li><a href="#recipes" class="footer__link" data-category="fish">Рыба</a></li>
+          <li><a href="#recipes" class="footer__link" data-category="sides">Гарниры</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h3>Навигация</h3>
+        <ul>
+          <li><a href="#top">Наверх</a></li>
+          <li><a href="#recipes">Все рецепты</a></li>
+          <li><a href="#tips">Полезные советы</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner">
+        <span>© <span id="year">2026</span> Книга рецептов для аэрогриля</span>
+        <span>Приятного аппетита!</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+      <button class="modal__close" type="button" data-close aria-label="Закрыть рецепт">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="modal__hero">
+        <img id="modalImage" src="" alt="">
+      </div>
+      <div class="modal__content">
+        <span class="modal__badge" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal__desc" id="modalDesc"></p>
+        <div class="modal__meta">
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="modalTime"></span>
+          </span>
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 9v7"/></svg>
+            <span id="modalTemp"></span>
+          </span>
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>
+            <span id="modalServings"></span>
+          </span>
+        </div>
+        <div class="modal__grid">
+          <section>
+            <h3>Ингредиенты</h3>
+            <ul class="ingredients" id="modalIngredients"></ul>
+          </section>
+          <section>
+            <h3>Приготовление</h3>
+            <ol class="steps" id="modalSteps"></ol>
+          </section>
+        </div>
+        <div class="modal__tip"><strong>Совет:</strong> <span id="modalTip"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
